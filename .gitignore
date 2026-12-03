@@ -1,0 +1,8 @@
+# 秘密の値を書くファイルは Git に入れない(書き方の見本 .env.example だけは入れてよい)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
