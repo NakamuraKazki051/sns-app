@@ -67,8 +67,8 @@ class PostEditTest extends ApiTestSupport {
         String id = createPost(alice, "元の本文");
         edit(alice, id, "   ").andExpect(status().isBadRequest());
         edit(alice, id, null).andExpect(status().isBadRequest());
-        edit(alice, id, "あ".repeat(141)).andExpect(status().isBadRequest());
-        edit(alice, id, "あ".repeat(140)).andExpect(status().isOk());
+        edit(alice, id, "あ".repeat(301)).andExpect(status().isBadRequest());
+        edit(alice, id, "あ".repeat(300)).andExpect(status().isOk());
     }
 
     @Test

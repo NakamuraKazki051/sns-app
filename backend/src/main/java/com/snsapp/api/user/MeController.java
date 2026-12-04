@@ -34,8 +34,8 @@ import java.time.temporal.ChronoUnit;
 @Tag(name = OpenApiConfig.TAG_ME)
 public class MeController {
 
-    // 見た目で160字でも、結合文字を大量に重ねた文字列は巨大になりうる。数える前に生の長さでも止める
-    private static final int BIO_MAX_CHARS = 2000;
+    // 見た目で200字でも、結合文字を大量に重ねた文字列は巨大になりうる。数える前に生の長さでも止める
+    private static final int BIO_MAX_CHARS = 4000;
 
 
     private final UserRepository userRepository;
@@ -52,7 +52,7 @@ public class MeController {
     }
 
     @Operation(operationId = "updateProfile", summary = "表示名と自己紹介を変える",
-            description = "送った項目だけ変える。表示名は50字まで。自己紹介は160字まで(絵文字も1字と数える)で、空にすると消える。"
+            description = "送った項目だけ変える。表示名は50字まで。自己紹介は200字まで(絵文字も1字と数える)で、空にすると消える。"
                     + "privateAccount で鍵アカウントにする・外す(外すと、届いているフォローのリクエストはすべて承認する)")
     @ApiErrors(400)
     @PatchMapping("/profile")

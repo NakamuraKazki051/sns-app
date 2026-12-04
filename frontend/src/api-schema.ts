@@ -32,7 +32,7 @@ export interface Conversation {
 }
 
 export interface CreateRequest {
-  /** 本文。140字まで(絵文字も1字と数える) */
+  /** 本文。300字まで(絵文字も1字と数える) */
   body?: string;
 }
 
@@ -46,7 +46,7 @@ export interface DisableRequest {
 }
 
 export interface EditRequest {
-  /** 新しい本文。140字まで。画像のある投稿なら空でもよい */
+  /** 新しい本文。300字まで。画像のある投稿なら空でもよい */
   body?: string;
 }
 
@@ -62,7 +62,7 @@ export interface ForgotPasswordRequest {
 }
 
 export interface ImagePostForm {
-  /** 本文。140字まで。画像があれば空でもよい */
+  /** 本文。300字まで。画像があれば空でもよい */
   body?: string;
   /** JPEG か PNG、5MBまで */
   image: string;
@@ -196,7 +196,7 @@ export interface ProfileResponse {
 }
 
 export interface ProfileUpdateRequest {
-  /** 自己紹介。160字まで(絵文字も1字と数える)。空にすると消える */
+  /** 自己紹介。200字まで(絵文字も1字と数える)。空にすると消える */
   bio?: string;
   displayName?: string;
   /** 鍵アカウントにするか(F-26)。外すと、届いているフォローのリクエストはすべて承認する */

@@ -9,9 +9,9 @@ export function countChars(text: string): number {
   return count;
 }
 
-export const POST_MAX = 140;
+export const POST_MAX = 300;
 export const DM_MAX = 500;
-export const BIO_MAX = 160;
+export const BIO_MAX = 200;
 export const DISPLAY_NAME_MAX = 50;
 
 /**

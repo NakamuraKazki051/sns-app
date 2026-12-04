@@ -237,6 +237,10 @@ class AuthControllerTest extends ApiTestSupport {
         Map<String, Object> shortPassword = registerParams(newUsername());
         shortPassword.put("password", "1234567");
         mockMvc.perform(json(post("/api/auth/register"), shortPassword)).andExpect(status().isBadRequest());
+        // ちょうど8文字は登録できる
+        Map<String, Object> eightChars = registerParams(newUsername());
+        eightChars.put("password", "12345678");
+        mockMvc.perform(json(post("/api/auth/register"), eightChars)).andExpect(status().isCreated());
     }
 
     @Test

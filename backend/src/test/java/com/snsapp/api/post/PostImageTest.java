@@ -125,7 +125,10 @@ class PostImageTest extends ApiTestSupport {
         Cookie session = registerAndLogin();
         byte[] tooBig = Arrays.copyOf(image("png", 4, 4), PostImage.MAX_BYTES + 1);
         mockMvc.perform(postWithImage(session, "x", tooBig)).andExpect(status().isContentTooLarge());
-        mockMvc.perform(postWithImage(session, "あ".repeat(141), image("png", 4, 4)))
+        // ちょうど5MBは通る
+        byte[] justFits = Arrays.copyOf(image("png", 4, 4), PostImage.MAX_BYTES);
+        mockMvc.perform(postWithImage(session, "x", justFits)).andExpect(status().isCreated());
+        mockMvc.perform(postWithImage(session, "あ".repeat(301), image("png", 4, 4)))
                 .andExpect(status().isBadRequest());
     }
 

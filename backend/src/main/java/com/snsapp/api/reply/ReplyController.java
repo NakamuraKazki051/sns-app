@@ -93,7 +93,7 @@ public class ReplyController {
     }
 
     @Operation(operationId = "createReply", summary = "リプライする",
-            description = "本文は140字まで(絵文字も1字と数える)。1人1分に10回まで")
+            description = "本文は300字まで(絵文字も1字と数える)。1人1分に10回まで")
     @ApiErrors({400, 404, 429})
     @PostMapping("/posts/{postId}/replies")
     @ResponseStatus(HttpStatus.CREATED)

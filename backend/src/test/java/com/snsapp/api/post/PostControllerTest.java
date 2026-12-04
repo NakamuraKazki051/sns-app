@@ -82,17 +82,17 @@ class PostControllerTest extends ApiTestSupport {
     }
 
     @Test
-    void bodyIs1To140CharactersCountedAsTheyLook() throws Exception {
+    void bodyIs1To300CharactersCountedAsTheyLook() throws Exception {
         Cookie session = registerAndLogin();
-        createPost(session, "あ".repeat(140));
-        assertEquals(400, createPostResult(session, "あ".repeat(141)).getResponse().getStatus());
+        createPost(session, "あ".repeat(300));
+        assertEquals(400, createPostResult(session, "あ".repeat(301)).getResponse().getStatus());
 
         // 家族の絵文字(人4人を ZWJ でつないだもの)は7コードポイントだが、見た目は1字
         String family = "👨‍👩‍👧‍👦";
-        createPost(session, family.repeat(140));
-        assertEquals(400, createPostResult(session, family.repeat(141)).getResponse().getStatus());
+        createPost(session, family.repeat(300));
+        assertEquals(400, createPostResult(session, family.repeat(301)).getResponse().getStatus());
         // 国旗(2コードポイント)と肌の色つき(2コードポイント)も1字
-        createPost(session, "🇯🇵".repeat(70) + "👍🏽".repeat(70));
+        createPost(session, "🇯🇵".repeat(150) + "👍🏽".repeat(150));
 
         // 前後の空白は数えずに取り除く
         String id = createPost(session, "  前後の空白  \n");
