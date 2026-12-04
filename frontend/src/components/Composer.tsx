@@ -7,14 +7,14 @@ type Props = {
   submitLabel: string;
   /** 画像を1枚付けられるようにする(投稿欄だけ。リプライには付けない) */
   allowImage?: boolean;
-  /** 本文の上限(見た目の1文字で数える)。既定は投稿の140字 */
+  /** 本文の上限(見た目の1文字で数える)。既定は投稿の300字 */
   max?: number;
   /** 送信する。失敗したら例外を投げる(入力は残す) */
   onSubmit: (text: string, image: Blob | null) => Promise<void>;
 };
 
 /**
- * 投稿欄・リプライ欄・DM の入力欄。残り文字数を出し、上限(既定は140字)を超えたり空だったりすると送れない。
+ * 投稿欄・リプライ欄・DM の入力欄。残り文字数を出し、上限(既定は300字)を超えたり空だったりすると送れない。
  * allowImage なら画像を1枚付けられる(画像があれば本文は空でもよい)
  */
 export function Composer({ placeholder, submitLabel, allowImage = false, max = POST_MAX, onSubmit }: Props) {

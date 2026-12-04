@@ -4,7 +4,7 @@ import { countChars, displayNameLength, relativeTime, safeNext } from "./text";
 describe("countChars", () => {
   it("絵文字や結合文字も見た目の1文字で数える", () => {
     expect(countChars("あいう")).toBe(3);
-    expect(countChars("😀".repeat(140))).toBe(140);
+    expect(countChars("😀".repeat(300))).toBe(300);
     expect(countChars("👍🏽")).toBe(1);
     expect(countChars("👨‍👩‍👧")).toBe(1);
     expect(countChars("")).toBe(0);

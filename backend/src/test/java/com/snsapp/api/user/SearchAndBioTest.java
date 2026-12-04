@@ -119,11 +119,14 @@ class SearchAndBioTest extends ApiTestSupport {
     }
 
     @Test
-    void bioIsLimitedTo160VisibleCharacters() throws Exception {
+    void bioIsLimitedTo200VisibleCharacters() throws Exception {
         Cookie session = registerAndLogin();
-        mockMvc.perform(json(patch("/api/me/profile").cookie(session), Map.of("bio", "👍🏽".repeat(160))))
+        mockMvc.perform(json(patch("/api/me/profile").cookie(session), Map.of("bio", "👍🏽".repeat(200))))
                 .andExpect(status().isOk());
-        mockMvc.perform(json(patch("/api/me/profile").cookie(session), Map.of("bio", "あ".repeat(161))))
+        // 家族の絵文字は1字で11文字分あるが、200字並べても入る
+        mockMvc.perform(json(patch("/api/me/profile").cookie(session), Map.of("bio", "👨‍👩‍👧‍👦".repeat(200))))
+                .andExpect(status().isOk());
+        mockMvc.perform(json(patch("/api/me/profile").cookie(session), Map.of("bio", "あ".repeat(201))))
                 .andExpect(status().isBadRequest());
         Map<String, Object> nothing = new HashMap<>();
         mockMvc.perform(json(patch("/api/me/profile").cookie(session), nothing)).andExpect(status().isOk());

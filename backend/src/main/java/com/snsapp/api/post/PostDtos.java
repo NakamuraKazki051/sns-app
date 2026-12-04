@@ -11,13 +11,13 @@ public class PostDtos {
     private PostDtos() {
     }
 
-    // 本文の検証(空白だけ・140字超え)は文字の数え方が特殊なので PostController.bodyValue で行う
-    public record CreateRequest(@Schema(description = "本文。140字まで(絵文字も1字と数える)") String body) {
+    // 本文の検証(空白だけ・300字超え)は文字の数え方が特殊なので PostController.bodyValue で行う
+    public record CreateRequest(@Schema(description = "本文。300字まで(絵文字も1字と数える)") String body) {
     }
 
     /** 画像付きの投稿の形(API 仕様書のためだけに使う。実際は PostController.createWithImage が1項目ずつ受け取る) */
     public record ImagePostForm(
-            @Schema(description = "本文。140字まで。画像があれば空でもよい") String body,
+            @Schema(description = "本文。300字まで。画像があれば空でもよい") String body,
             @Schema(description = "JPEG か PNG、5MBまで", type = "string", format = "binary",
                     requiredMode = Schema.RequiredMode.REQUIRED) String image) {
     }
@@ -35,7 +35,7 @@ public class PostDtos {
                                        description = "本文を最後に直した時刻。直していなければ null") Instant editedAt) {
     }
 
-    public record EditRequest(@Schema(description = "新しい本文。140字まで。画像のある投稿なら空でもよい") String body) {
+    public record EditRequest(@Schema(description = "新しい本文。300字まで。画像のある投稿なら空でもよい") String body) {
     }
 
     /** 投稿の画像(無ければ PostResponse.image が null)。幅と高さで、読み込む前に枠の形を決められる */

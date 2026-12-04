@@ -19,7 +19,7 @@ import java.time.Instant;
 @Table(name = "posts", indexes = @Index(name = "idx_posts_user_id_id", columnList = "user_id, id"))
 public class Post {
 
-    public static final int BODY_MAX = 140;
+    public static final int BODY_MAX = 300;
 
     // ID は連番。新しい投稿ほど大きいので、「もっと見る」は id < before で続きを取れる
     // (UUID だと、目印にした投稿が削除されたときに続きの位置が分からなくなる)
@@ -31,8 +31,8 @@ public class Post {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    // 140字は見た目の1文字で数えるので、絵文字(1字が複数のコードポイント)を考えて長めの列にする
-    @Column(nullable = false, length = 2000)
+    // 300字は見た目の1文字で数えるので、絵文字(1字が複数のコードポイント)を考えて長めの列にする
+    @Column(nullable = false, length = 4000)
     private String body;
 
     @Column(nullable = false)

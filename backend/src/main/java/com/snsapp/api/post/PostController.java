@@ -76,8 +76,8 @@ public class PostController {
     public static final int POSTS_PER_WINDOW = 10;
     public static final Duration POST_WINDOW = Duration.ofMinutes(1);
 
-    // 見た目で140字でも、結合文字を大量に重ねた文字列は巨大になりうる。数える前に生の長さでも止める
-    static final int BODY_MAX_CHARS = 2000;
+    // 見た目で300字でも、結合文字を大量に重ねた文字列は巨大になりうる。数える前に生の長さでも止める
+    static final int BODY_MAX_CHARS = 4000;
 
     /** 新着の数はここまでしか数えない(画面は「99+」と出す) */
     public static final int NEW_POSTS_MAX = 100;
@@ -212,7 +212,7 @@ public class PostController {
     @Operation(operationId = "createPost", summary = "投稿する",
             description = """
                     本文だけなら JSON、画像を付けるなら multipart/form-data で送る。
-                    本文は140字まで(絵文字も1字と数える)。画像は JPEG か PNG を1枚、5MBまで、縦・横それぞれの上限あり。
+                    本文は300字まで(絵文字も1字と数える)。画像は JPEG か PNG を1枚、5MBまで、縦・横それぞれの上限あり。
                     画像があれば本文は空でもよい。投稿は1人1分に10回まで""",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = {
                     @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
@@ -291,7 +291,7 @@ public class PostController {
 
     /** 自分の投稿の本文を直す(F-19)。他人の投稿は消すときと同じく 404 */
     @Operation(operationId = "editPost", summary = "投稿の本文を直す",
-            description = "自分の投稿だけ直せる。画像はそのまま。本文は140字まで、画像のある投稿なら空でもよい。"
+            description = "自分の投稿だけ直せる。画像はそのまま。本文は300字まで、画像のある投稿なら空でもよい。"
                     + "直すと editedAt が入り、画面に「編集済み」と出る。投稿と合わせて1人1分に10回まで")
     @ApiErrors({400, 404, 429})
     @PatchMapping("/posts/{id}")
@@ -403,7 +403,7 @@ public class PostController {
         }
     }
 
-    /** 改行は残し、前後の空白だけ取る。空白だけ・140字超えは受け付けない(投稿とリプライ共通) */
+    /** 改行は残し、前後の空白だけ取る。空白だけ・300字超えは受け付けない(投稿とリプライ共通) */
     public static String bodyValue(String value, String label) {
         if (value == null || value.isBlank()) {
             throw ApiException.badRequest(label + "の本文を入力してください");

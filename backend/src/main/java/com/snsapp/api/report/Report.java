@@ -60,7 +60,7 @@ public class Report {
     private Post post;
 
     // 通報した時点の本文の写し。投稿が消されても何を通報したか分かるように
-    @Column(length = 2000)
+    @Column(length = 4000)
     private String postBody;
 
     @Enumerated(EnumType.STRING)

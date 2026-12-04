@@ -840,7 +840,7 @@ paths:
       - ユーザー
   /api/me/profile:
     patch:
-      description: 送った項目だけ変える。表示名は50字まで。自己紹介は160字まで(絵文字も1字と数える)で、空にすると消える。privateAccount
+      description: 送った項目だけ変える。表示名は50字まで。自己紹介は200字まで(絵文字も1字と数える)で、空にすると消える。privateAccount
         で鍵アカウントにする・外す(外すと、届いているフォローのリクエストはすべて承認する)
       operationId: updateProfile
       requestBody:
@@ -1182,7 +1182,7 @@ paths:
     post:
       description: |-
         本文だけなら JSON、画像を付けるなら multipart/form-data で送る。
-        本文は140字まで(絵文字も1字と数える)。画像は JPEG か PNG を1枚、5MBまで、縦・横それぞれの上限あり。
+        本文は300字まで(絵文字も1字と数える)。画像は JPEG か PNG を1枚、5MBまで、縦・横それぞれの上限あり。
         画像があれば本文は空でもよい。投稿は1人1分に10回まで
       operationId: createPost
       requestBody:
@@ -1301,7 +1301,7 @@ paths:
       tags:
       - 投稿
     patch:
-      description: 自分の投稿だけ直せる。画像はそのまま。本文は140字まで、画像のある投稿なら空でもよい。直すと editedAt が入り、画面に「編集済み」と出る。投稿と合わせて1人1分に10回まで
+      description: 自分の投稿だけ直せる。画像はそのまま。本文は300字まで、画像のある投稿なら空でもよい。直すと editedAt が入り、画面に「編集済み」と出る。投稿と合わせて1人1分に10回まで
       operationId: editPost
       parameters:
       - in: path
@@ -1594,7 +1594,7 @@ paths:
       tags:
       - リプライ
     post:
-      description: 本文は140字まで(絵文字も1字と数える)。1人1分に10回まで
+      description: 本文は300字まで(絵文字も1字と数える)。1人1分に10回まで
       operationId: createReply
       parameters:
       - in: path
@@ -2519,7 +2519,7 @@ components:
       properties:
         body:
           type: string
-          description: 本文。140字まで(絵文字も1字と数える)
+          description: 本文。300字まで(絵文字も1字と数える)
     DeleteAccountRequest:
       type: object
       properties:
@@ -2548,7 +2548,7 @@ components:
       properties:
         body:
           type: string
-          description: 新しい本文。140字まで。画像のある投稿なら空でもよい
+          description: 新しい本文。300字まで。画像のある投稿なら空でもよい
     FollowResponse:
       type: object
       properties:
@@ -2578,7 +2578,7 @@ components:
       properties:
         body:
           type: string
-          description: 本文。140字まで。画像があれば空でもよい
+          description: 本文。300字まで。画像があれば空でもよい
         image:
           type: string
           format: binary
@@ -2907,7 +2907,7 @@ components:
       properties:
         bio:
           type: string
-          description: 自己紹介。160字まで(絵文字も1字と数える)。空にすると消える
+          description: 自己紹介。200字まで(絵文字も1字と数える)。空にすると消える
         displayName:
           type: string
           maxLength: 50

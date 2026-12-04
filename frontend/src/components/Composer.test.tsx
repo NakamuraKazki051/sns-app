@@ -38,10 +38,10 @@ describe("Composer", () => {
     expect(button.disabled).toBe(true);
   });
 
-  it("140字ちょうど(絵文字を含む)は送れ、141字は送れない", async () => {
+  it("300字ちょうど(絵文字を含む)は送れ、301字は送れない", async () => {
     const { textarea, button } = setup();
     await userEvent.click(textarea);
-    await userEvent.paste("😀".repeat(140));
+    await userEvent.paste("😀".repeat(300));
     expect(screen.getByText("0")).toBeTruthy();
     expect(button.disabled).toBe(false);
 

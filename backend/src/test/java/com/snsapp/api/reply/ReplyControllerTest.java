@@ -113,8 +113,8 @@ class ReplyControllerTest extends ApiTestSupport {
         String postId = createPost(session, "投稿");
         assertEquals(400, reply(session, postId, "   ").getResponse().getStatus());
         assertEquals(400, reply(session, postId, null).getResponse().getStatus());
-        assertEquals(400, reply(session, postId, "😀".repeat(141)).getResponse().getStatus());
-        assertEquals(201, reply(session, postId, "😀".repeat(140)).getResponse().getStatus());
+        assertEquals(400, reply(session, postId, "😀".repeat(301)).getResponse().getStatus());
+        assertEquals(201, reply(session, postId, "😀".repeat(300)).getResponse().getStatus());
     }
 
     @Test

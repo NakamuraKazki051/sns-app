@@ -36,7 +36,7 @@ public class Reply {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(nullable = false, length = 2000)
+    @Column(nullable = false, length = 4000)
     private String body;
 
     @Column(nullable = false)

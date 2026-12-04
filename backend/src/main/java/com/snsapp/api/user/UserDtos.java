@@ -43,11 +43,11 @@ public class UserDtos {
     ) {
     }
 
-    /** 送った項目だけ変える。自己紹介の160字は見た目の1文字で数えるので MeController で検証する */
+    /** 送った項目だけ変える。自己紹介の200字は見た目の1文字で数えるので MeController で検証する */
     public record ProfileUpdateRequest(
             @Size(max = User.DISPLAY_NAME_MAX, message = "表示名は50文字以内で入力してください")
             String displayName,
-            @Schema(description = "自己紹介。160字まで(絵文字も1字と数える)。空にすると消える") String bio,
+            @Schema(description = "自己紹介。200字まで(絵文字も1字と数える)。空にすると消える") String bio,
             @Schema(description = "鍵アカウントにするか(F-26)。外すと、届いているフォローのリクエストはすべて承認する") Boolean privateAccount
     ) {
     }
