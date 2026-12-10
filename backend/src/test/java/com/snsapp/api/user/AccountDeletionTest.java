@@ -1,6 +1,7 @@
 package com.snsapp.api.user;
 
 import com.snsapp.api.ApiTestSupport;
+import com.snsapp.api.dm.DirectMessageRepository;
 import com.snsapp.api.post.ImageStorage;
 import com.snsapp.api.post.PostRepository;
 import jakarta.servlet.http.Cookie;
@@ -38,6 +39,9 @@ class AccountDeletionTest extends ApiTestSupport {
 
     @Autowired
     private ImageStorage imageStorage;
+
+    @Autowired
+    private DirectMessageRepository messageRepository;
 
     private ResultActions deleteAccount(Cookie token, String password) throws Exception {
         return mockMvc.perform(json(delete("/api/users/me").cookie(token), Map.of("password", password)));
@@ -93,6 +97,34 @@ class AccountDeletionTest extends ApiTestSupport {
                 .andExpect(status().isUnauthorized());
         // 同じメールアドレス・ユーザー名で登録し直せる
         mockMvc.perform(json(post("/api/auth/register"), registerParams(aliceName))).andExpect(status().isCreated());
+    }
+
+    /** 受け取った DM も DB が一緒に消すので、その画像も置き場所から消す(残ると誰にも見えないまま溜まる) */
+    @Test
+    void deletingRemovesImagesOfSentAndReceivedMessages() throws Exception {
+        String aliceName = newUsername();
+        String bobName = newUsername();
+        Cookie alice = registerAndLogin(aliceName);
+        Cookie bob = registerAndLogin(bobName);
+        String sentKey = sendDmImage(alice, bobName);
+        String receivedKey = sendDmImage(bob, aliceName);
+        assertNotNull(imageStorage.get(sentKey));
+        assertNotNull(imageStorage.get(receivedKey));
+
+        deleteAccount(alice, PASSWORD).andExpect(status().isNoContent());
+
+        assertNull(imageStorage.get(sentKey));
+        assertNull(imageStorage.get(receivedKey));
+    }
+
+    private String sendDmImage(Cookie from, String to) throws Exception {
+        BufferedImage img = new BufferedImage(10, 10, BufferedImage.TYPE_INT_RGB);
+        ByteArrayOutputStream png = new ByteArrayOutputStream();
+        ImageIO.write(img, "png", png);
+        String id = body(mockMvc.perform(multipart("/api/dm/" + to)
+                        .file(new MockMultipartFile("image", "p", "image/png", png.toByteArray())).cookie(from))
+                .andExpect(status().isCreated()).andReturn()).get("id").asString();
+        return messageRepository.findById(Long.valueOf(id)).orElseThrow().getImage().key();
     }
 
     @Test
