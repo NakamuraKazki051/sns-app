@@ -20,7 +20,7 @@ public class AccountDeletionService {
         this.entityManager = entityManager;
     }
 
-    /** 消して、その人の投稿と送った DM の画像の置き場所の名前を返す(画像は DB の外にあるので、呼んだ側が消す) */
+    /** 消して、その人の投稿と、送った・受け取った DM の画像の置き場所の名前を返す(画像は DB の外にあるので、呼んだ側が消す) */
     @Transactional
     public List<String> delete(String userId) {
         // まだ DB に書いていない変更があれば先に書く(SQL で直接消すので、あとから書かれると食い違う)
@@ -30,10 +30,11 @@ public class AccountDeletionService {
                         "select image_key from posts where user_id = :id and image_key is not null")
                 .setParameter("id", userId)
                 .getResultList();
-        // 送った DM の画像も(DM は DB が一緒に消す)
+        // 送った DM と受け取った DM の画像も(どちらの DM も DB が一緒に消すので、画像だけ置き場所に残らないように)
         @SuppressWarnings("unchecked")
         List<String> dmImageKeys = entityManager.createNativeQuery(
-                        "select image_key from direct_messages where sender_id = :id and image_key is not null")
+                        "select image_key from direct_messages"
+                                + " where (sender_id = :id or recipient_id = :id) and image_key is not null")
                 .setParameter("id", userId)
                 .getResultList();
         imageKeys = new java.util.ArrayList<>(imageKeys);
