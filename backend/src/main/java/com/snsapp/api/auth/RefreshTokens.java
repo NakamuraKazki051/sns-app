@@ -4,6 +4,7 @@ import com.snsapp.api.user.User;
 import com.snsapp.api.user.UserRepository;
 import com.snsapp.api.realtime.RealtimeHub;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -71,14 +72,25 @@ public class RefreshTokens {
         return ttl;
     }
 
-    /** ログインしたときに、新しいログインのリフレッシュトークンを作り、ログイン中の端末の一覧に足す */
+    /**
+     * ログインしたときに、新しいログインのリフレッシュトークンを作り、ログイン中の端末の一覧に足す。
+     * 期限切れの片付けはここではしない(deleteExpired)。範囲を消すロックが、同時にログインした人の追加とぶつかり、
+     * デッドロックで 500 になるため
+     */
     @Transactional
     public String issue(User user, String sessionId, String userAgent) {
         Instant now = tokens.now();
-        repository.deleteExpired(now);
-        sessions.deleteExpired(now);
         sessions.save(new UserSession(sessionId, user.getId(), user.getTokenVersion(), userAgent, now, now.plus(ttl)));
         return save(user.getId(), sessionId, user.getTokenVersion());
+    }
+
+    /** 期限切れのリフレッシュトークンと、ログイン中の端末の一覧の期限切れの行を、1時間ごとに消す */
+    @Scheduled(fixedDelay = 3_600_000, initialDelay = 60_000)
+    @Transactional
+    public void deleteExpired() {
+        Instant now = tokens.now();
+        repository.deleteExpired(now);
+        sessions.deleteExpired(now);
     }
 
     /** 届いたリフレッシュトークンを、同じログインの新しいものと取り替える。端末の一覧の「最後に使った時刻」も進める */
