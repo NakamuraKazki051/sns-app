@@ -23,6 +23,9 @@ INSERT INTO users (id, email, password_hash, username, display_name, created_at)
 SELECT UUID(), 'perf_lonely@example.com', password_hash, 'perf_lonely', 'ひとりぼっち', NOW(6) - INTERVAL 200 DAY
 FROM users WHERE username = 'perf_0000';
 
+-- メールを確認済みにする（確認していない人のプロフィールは 404 になるため）
+UPDATE users SET email_verified_at = created_at WHERE username LIKE 'perf\_%';
+
 -- ユーザーに 0〜999 の番号を振る（perf_lonely は除く）
 CREATE TABLE perf_users (no INT PRIMARY KEY, id VARCHAR(36) NOT NULL);
 INSERT INTO perf_users (no, id)

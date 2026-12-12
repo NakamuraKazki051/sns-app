@@ -114,7 +114,8 @@ public class CurrentUser {
     public void signIn(HttpServletRequest request, HttpServletResponse response, User user) {
         String sessionId = TokenService.newSessionId();
         writeAccessCookie(response, tokens.issue(user.getId(), sessionId, user.getTokenVersion()));
-        writeRefreshCookie(response, refreshTokens.issue(user, sessionId, request.getHeader(HttpHeaders.USER_AGENT)),
+        String userAgent = request.getHeader(HttpHeaders.USER_AGENT);
+        writeRefreshCookie(response, retryOnDeadlock(() -> refreshTokens.issue(user, sessionId, userAgent)),
                 refreshTokens.ttl());
     }
 
